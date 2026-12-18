@@ -125,6 +125,11 @@ def _factor_into(n, counts):
 
 
 def divisor_sum(n):
+    """Return sigma(n), the sum of all positive divisors of n >= 1.
+
+    Small prime factors are stripped by trial division first, so the
+    Miller-Rabin / Pollard-rho path only sees the hard remainder.
+    """
     if n == 1:
         return 1
     counts = {}
@@ -181,7 +186,11 @@ def main():
     nums = [int(tok) for tok in data.split()]
     if not nums:
         return
-    count = nums[0]
+    # First token is the declared count. Clamp a negative count to zero
+    # and, if the file holds fewer values than declared, process the
+    # values that are actually present instead of failing; any extra
+    # trailing tokens beyond the declared count are ignored.
+    count = max(0, nums[0])
     values = nums[1:1 + count]
     text = solve(values)
     if in_path is not None:
